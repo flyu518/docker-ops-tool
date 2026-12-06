@@ -1,0 +1,2 @@
+-- Schema version marker for the explicit workspace/code/host resource model.
+-- No data conversion is performed; this tool does not preserve pre-release data.

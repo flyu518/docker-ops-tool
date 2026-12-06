@@ -1,0 +1,25 @@
+* text=auto eol=lf
+
+*.go text
+*.js text
+*.css text
+*.html text
+*.md text
+*.yml text
+*.yaml text
+*.sql text
+*.service text
+*.sh text eol=lf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+
+web/static/vendor/** linguist-vendored

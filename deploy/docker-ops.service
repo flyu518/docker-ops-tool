@@ -1,0 +1,31 @@
+[Unit]
+Description=Docker Ops Web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=work
+Group=work
+Environment=HOME=/home/work
+WorkingDirectory=/opt/docker-ops
+ExecStart=/opt/docker-ops/docker-ops web
+Restart=always
+RestartSec=5
+TimeoutStopSec=45
+KillSignal=SIGTERM
+
+# OPS_DOCKER_USE_SUDO=true 时不要启用 NoNewPrivileges，否则受限 sudo 可能无法执行。
+# 改用 docker 组后，可按实际环境继续收紧 systemd 加固项。
+PrivateTmp=true
+ProtectSystem=full
+
+# ProtectSystem=full 只读 /usr、/boot、/efi、/etc；/var、/srv、/home、/opt
+# 默认仍可写，所以项目根目录放在这些位置时不需要额外配置。
+# 如果 OPS_PROJECTS_ROOTS 位于其他只读路径，按实际路径追加，例如：
+# ReadWritePaths=/data/apps
+# 不要把项目根目录写死在本仓库；部署时按 .env 中的实际值调整。
+ReadWritePaths=/opt/docker-ops /var/log/docker-ops
+
+[Install]
+WantedBy=multi-user.target
